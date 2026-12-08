@@ -32,9 +32,25 @@ export const ContactSection: React.FC = () => (
         </div>
         <div className="flex gap-4">
           <dt>
-            <MapPin size={20} className="mt-0.5 text-gold-bright" aria-label="Local" />
+            <MapPin size={20} className="mt-0.5 text-gold-bright" aria-label="Endereço" />
           </dt>
-          <dd className="text-white/85">{CONTACT_INFO.location}</dd>
+          <dd className="text-white/85">
+            <address className="not-italic leading-relaxed">
+              {CONTACT_INFO.address.street}
+              <br />
+              {CONTACT_INFO.address.neighborhood}, {CONTACT_INFO.address.city}
+              <br />
+              CEP {CONTACT_INFO.address.postalCode}
+            </address>
+            <a
+              href={CONTACT_INFO.address.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-2 inline-block text-sm font-semibold text-gold-bright underline decoration-gold-bright/40 underline-offset-4 hover:decoration-gold-bright"
+            >
+              Abrir no mapa
+            </a>
+          </dd>
         </div>
         <div className="flex gap-4">
           <dt>

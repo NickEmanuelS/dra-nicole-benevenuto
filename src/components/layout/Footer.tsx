@@ -28,8 +28,9 @@ export const Footer: React.FC = () => (
       </div>
       <div className="space-y-1 text-sm">
         <p>
-          {CLINIC_INFO.cro}, {CONTACT_INFO.location}
+          {CONTACT_INFO.address.street}, {CONTACT_INFO.address.neighborhood}, {CONTACT_INFO.address.city}
         </p>
+        <p>{CLINIC_INFO.cro}</p>
         <p>
           © {new Date().getFullYear()} {CLINIC_INFO.name}
         </p>

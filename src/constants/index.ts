@@ -10,7 +10,15 @@ export const CONTACT_INFO: ContactInfo = {
   phone: '5531972218396',
   formattedPhone: '(31) 97221-8396',
   workingHours: 'Segunda a sexta, das 8h às 18h',
-  location: 'Belo Horizonte, MG',
+  address: {
+    street: 'Rua dos Timbiras, 1936, sala 307',
+    neighborhood: 'Lourdes',
+    city: 'Belo Horizonte, MG',
+    postalCode: '30140-061',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent('Rua dos Timbiras, 1936, Lourdes, Belo Horizonte - MG, 30140-061'),
+  },
   instagram: 'https://www.instagram.com/dra.nicolebenevenuto',
   instagramHandle: '@dra.nicolebenevenuto',
   facebook: 'https://facebook.com/nicole.benevenuto.37',

@@ -22,7 +22,13 @@ export interface ContactInfo {
   phone: string;
   formattedPhone: string;
   workingHours: string;
-  location: string;
+  address: {
+    street: string;
+    neighborhood: string;
+    city: string;
+    postalCode: string;
+    mapsUrl: string;
+  };
   instagram: string;
   instagramHandle: string;
   facebook: string;

@@ -18,7 +18,7 @@ export const HeroSection: React.FC = () => (
           Benevenuto
         </h1>
         <p className="mt-8 max-w-md text-lg leading-relaxed text-white/80">
-          Cuidado com o seu rosto e o seu sorriso, com técnica, escuta e resultados naturais. Atendimento em Belo Horizonte.
+          Cuidado com o seu rosto e o seu sorriso, com técnica, escuta e resultados naturais. Atendimento em Lourdes, Belo Horizonte.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <a
