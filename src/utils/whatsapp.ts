@@ -1,11 +1,8 @@
-export const generateWhatsAppLink = (phone: string, message?: string): string => {
-  const baseUrl = `https://wa.me/${phone}`;
-  if (message) {
-    return `${baseUrl}?text=${encodeURIComponent(message)}`;
-  }
-  return baseUrl;
-};
+import { CONTACT_INFO } from '../constants';
 
-export const getDefaultMessage = (): string => {
-  return 'Olá! Gostaria de agendar uma consulta com a Dra. Nicole';
-};
+// api.whatsapp.com/send preserva acentos e emojis do texto; o wa.me às vezes os troca.
+export const whatsappLink = (message = 'Olá! Gostaria de agendar uma avaliação com a Dra. Nicole.'): string =>
+  `https://api.whatsapp.com/send?phone=${CONTACT_INFO.phone}&text=${encodeURIComponent(message)}`;
+
+export const treatmentMessage = (treatment: string): string =>
+  `Olá! Gostaria de saber mais sobre ${treatment} com a Dra. Nicole.`;

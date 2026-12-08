@@ -1,37 +1,44 @@
-import React from 'react';
-import { Phone } from 'lucide-react';
-import { CONTACT_INFO } from '../../constants';
-import { generateWhatsAppLink, getDefaultMessage } from '../../utils/whatsapp';
-import { Button } from '../ui/Button';
+import { MessageCircle } from 'lucide-react';
+import monogram from '../../assets/logo-nb-monograma.png';
+import { CLINIC_INFO } from '../../constants';
+import { whatsappLink } from '../../utils/whatsapp';
 
-export const Header: React.FC = () => {
-  const whatsappLink = generateWhatsAppLink(CONTACT_INFO.phone, getDefaultMessage());
+const LINKS = [
+  { href: '#tratamentos', label: 'Tratamentos' },
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#contato', label: 'Contato' },
+];
 
-  return (
-    <nav className="bg-white shadow-sm sticky top-0 z-50">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5">
-            <div className="flex justify-between items-center">
-              <div className="flex-1 flex justify-center min-w-0 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
-                <img
-                  src="/logo-nb2-header.png"
-                  alt="Logo da clínica Dra. Nicole Benevenuto"
-                  className="h-12 sm:h-14 md:h-16 object-contain max-w-full"
-                />
-              </div>
-              <div className="flex-shrink-0 sm:ml-auto sm:relative sm:z-10">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  href={whatsappLink}
-                  icon={<Phone size={18} />}
-                  className="font-medium shadow hover:shadow-md transition-all duration-200"
-                >
-                  <span className="hidden sm:inline">WhatsApp</span>
-                  <span className="sm:hidden">WPP</span>
-                </Button>
-              </div>
-            </div>
-          </div>
-        </nav>
-  );
-};
+export const Header: React.FC = () => (
+  <header className="sticky top-0 z-40 border-b border-white/10 bg-plum/95 backdrop-blur">
+    <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
+      <a href="#inicio" className="flex min-w-0 items-center gap-3">
+        <img src={monogram} alt="" width={244} height={168} className="h-8 w-auto sm:h-10" />
+        <span className="truncate font-serif text-xl font-semibold text-gold-bright sm:text-2xl">
+          {CLINIC_INFO.name}
+        </span>
+      </a>
+      <nav aria-label="Seções" className="hidden items-center gap-8 md:flex">
+        {LINKS.map((link) => (
+          <a
+            key={link.href}
+            href={link.href}
+            className="text-sm font-medium text-white/75 transition-colors hover:text-white"
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+      <a
+        href={whatsappLink()}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Agendar pelo WhatsApp"
+        className="inline-flex shrink-0 items-center gap-2 rounded-full border border-gold-bright/60 p-2.5 text-sm font-semibold text-gold-bright transition-colors hover:bg-gold-bright hover:text-plum sm:px-4 sm:py-2"
+      >
+        <MessageCircle size={16} aria-hidden="true" />
+        <span className="hidden sm:inline">Agendar</span>
+      </a>
+    </div>
+  </header>
+);

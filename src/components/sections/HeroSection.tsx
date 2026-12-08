@@ -1,55 +1,58 @@
-import React from 'react';
-import { Award } from 'lucide-react';
-import { CONTACT_INFO } from '../../constants';
-import { generateWhatsAppLink, getDefaultMessage } from '../../utils/whatsapp';
-import { Button } from '../ui/Button';
+import { MessageCircle } from 'lucide-react';
+import { CLINIC_INFO } from '../../constants';
+import { whatsappLink } from '../../utils/whatsapp';
 
-export const HeroSection: React.FC = () => {
-  const whatsappLink = generateWhatsAppLink(CONTACT_INFO.phone, getDefaultMessage());
-  
-  return (
-    <section className="max-w-6xl mx-auto px-4 py-16 md:py-24">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <div className="inline-block bg-gray-100 text-gray-600 px-4 py-2 rounded-full text-sm font-semibold mb-6">
-            ✨ Sua autoestima merece o melhor
-          </div>
-          <h2 className="text-5xl md:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-            Transforme sua
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-600"> autoestima</span>
-          </h2>
-          <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-            Tratamentos odontológicos e estéticos personalizados com a Dra. Nicole Benevenuto. 
-            Cuidado, técnica e resultados que vão além das suas expectativas.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4">
-            <Button size="lg" href={whatsappLink}>
-              Agendar Consulta
-            </Button>
-            <Button variant="outline" size="lg" href="#servicos">
-              Conhecer Serviços
-            </Button>
-          </div>
+export const HeroSection: React.FC = () => (
+  <section id="inicio" className="relative overflow-hidden bg-plum text-white">
+    {/* Brilho dourado discreto atrás do retrato. */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute -right-40 top-10 h-[36rem] w-[36rem] rounded-full bg-gold-bright/10 blur-3xl"
+    />
+    <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-12 sm:px-8 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:pb-28 md:pt-20">
+      <div className="surgir">
+        <p className="text-base text-gold-bright sm:text-lg">{CLINIC_INFO.specialty}</p>
+        <h1 className="text-foil mt-4 pb-2 text-6xl font-semibold leading-[0.95] sm:text-7xl lg:text-8xl">
+          Nicole
+          <br />
+          Benevenuto
+        </h1>
+        <p className="mt-8 max-w-md text-lg leading-relaxed text-white/80">
+          Cuidado com o seu rosto e o seu sorriso, com técnica, escuta e resultados naturais. Atendimento em Belo Horizonte.
+        </p>
+        <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-gold-bright px-7 py-4 text-base font-semibold text-plum transition-colors hover:bg-gold-pale"
+          >
+            <MessageCircle size={20} aria-hidden="true" />
+            Agendar avaliação pelo WhatsApp
+          </a>
+          <a
+            href="#tratamentos"
+            className="inline-flex items-center justify-center px-2 py-3 text-base font-semibold text-white/85 underline decoration-gold-bright/60 underline-offset-8 transition-colors hover:text-white"
+          >
+            Conhecer os tratamentos
+          </a>
         </div>
-        <div className="relative">
-          <div className="w-full h-96 bg-gradient-to-br from-gray-300 to-gray-400 rounded-3xl shadow-2xl flex items-center justify-center">
-            <img  
-                src="/hero-img.png"
-                alt="Logo da clínica"
-                className="rounded-3xl shadow-2xl"
-              />
-          </div>
-          <div className="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl">
-            <div className="flex items-center gap-3">
-              <Award className="text-gray-500" size={32} />
-              <div>
-                <p className="font-bold text-gray-800">100+</p>
-                <p className="text-sm text-gray-600">Pacientes Satisfeitos</p>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p className="mt-10 text-sm text-white/50">Dentista, {CLINIC_INFO.cro}</p>
       </div>
-    </section>
-  );
-};
+
+      <figure className="surgir-depois relative mx-auto w-full max-w-sm">
+        {/* Arco dourado deslocado: o mesmo traço fino da logo. */}
+        <div aria-hidden="true" className="absolute -inset-3 translate-x-4 translate-y-4 rounded-t-full border border-b-0 border-gold-bright/50 [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" />
+        <img
+          src="/me.png"
+          alt="Dra. Nicole Benevenuto sorrindo, de blazer preto"
+          width={747}
+          height={958}
+          className="relative aspect-[747/958] w-full rounded-t-full object-cover"
+        />
+        {/* A base da foto se dissolve no ameixa, sem corte reto. */}
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-plum" />
+      </figure>
+    </div>
+  </section>
+);

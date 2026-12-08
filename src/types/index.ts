@@ -1,21 +1,29 @@
-export interface Service {
-  title: string;
+export interface Treatment {
+  /** Nome usado também na mensagem do WhatsApp. */
+  name: string;
+  summary: string;
   description: string;
-  detailedDescription: string;
-  benefits: string[];
-  icon: string;
-  color: string;
+}
+
+export interface TreatmentGroup {
+  id: string;
+  title: string;
+  intro: string;
+  treatments: Treatment[];
 }
 
 export interface Testimonial {
   name: string;
   text: string;
-  rating: number;
 }
 
 export interface ContactInfo {
+  /** Só dígitos, com DDI, para o link do WhatsApp. */
   phone: string;
   formattedPhone: string;
   workingHours: string;
   location: string;
+  instagram: string;
+  instagramHandle: string;
+  facebook: string;
 }

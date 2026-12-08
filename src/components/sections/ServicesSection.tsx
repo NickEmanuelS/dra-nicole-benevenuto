@@ -1,33 +1,48 @@
-import React from 'react';
-import { SERVICES, CONTACT_INFO } from '../../constants';
-import { generateWhatsAppLink} from '../../utils/whatsapp';
-import type { Service } from '../../types';
-import { ServiceCarousel } from '../ui/ServiceCarousel';
+import { TREATMENT_GROUPS } from '../../constants';
+import { treatmentMessage, whatsappLink } from '../../utils/whatsapp';
 
-export const ServicesSection: React.FC = () => {
-  const handleLearnMore = (service: Service) => {
-    const message = `Olá! Gostaria de saber mais sobre ${service.title}`;
-    const whatsappLink = generateWhatsAppLink(CONTACT_INFO.phone, message);
-    window.open(whatsappLink, '_blank');
-  };
-  
-  return (
-    <section id="servicos" className="bg-gradient-to-br from-gray-50 to-gray-100 py-20">
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            Nossos Serviços
-          </h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Tratamentos especializados para cada necessidade do seu sorriso
-          </p>
-        </div>
-        
-        <ServiceCarousel 
-          services={SERVICES} 
-          onLearnMore={handleLearnMore}
-        />
+export const ServicesSection: React.FC = () => (
+  <section id="tratamentos" aria-labelledby="tratamentos-titulo" className="bg-pearl py-20 md:py-28">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="max-w-2xl">
+        <h2 id="tratamentos-titulo" className="text-4xl font-semibold text-plum sm:text-5xl">
+          Tratamentos
+        </h2>
+        <p className="mt-4 text-lg leading-relaxed text-ink-soft">
+          Cada tratamento começa com uma avaliação: conversamos sobre o que você quer mudar e o que faz sentido para
+          o seu rosto.
+        </p>
       </div>
-    </section>
-  );
-};
+
+      <div className="mt-14 space-y-16 md:mt-20 md:space-y-24">
+        {TREATMENT_GROUPS.map((group) => (
+          <div key={group.id} className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-16">
+            <div>
+              <h3 className="text-3xl font-semibold text-gold-dark sm:text-4xl">{group.title}</h3>
+              <p className="mt-3 max-w-xs leading-relaxed text-ink-soft">{group.intro}</p>
+            </div>
+            <ul className="divide-y divide-line border-y border-line">
+              {group.treatments.map((treatment) => (
+                <li key={treatment.name} className="py-7">
+                  <h4 className="font-serif text-2xl font-semibold leading-snug text-plum sm:text-[1.7rem]">
+                    {treatment.name}
+                  </h4>
+                  <p className="mt-1 text-sm font-semibold text-gold">{treatment.summary}</p>
+                  <p className="mt-3 max-w-prose leading-relaxed text-ink">{treatment.description}</p>
+                  <a
+                    href={whatsappLink(treatmentMessage(treatment.name))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-block text-sm font-semibold text-plum underline decoration-gold/50 underline-offset-4 transition-colors hover:decoration-gold"
+                  >
+                    Perguntar pelo WhatsApp
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
