@@ -6,7 +6,7 @@ export const TestimonialsSection: React.FC = () => (
       <h2 id="depoimentos-titulo" className="text-4xl font-semibold text-plum sm:text-5xl">
         Quem já passou por aqui
       </h2>
-      <ul className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+      <ul className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
         {TESTIMONIALS.map((testimonial) => (
           <li key={testimonial.name}>
             <figure className="border-l-2 border-gold-bright pl-6">

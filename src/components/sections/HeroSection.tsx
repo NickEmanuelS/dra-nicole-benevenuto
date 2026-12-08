@@ -18,7 +18,7 @@ export const HeroSection: React.FC = () => (
           Benevenuto
         </h1>
         <p className="mt-8 max-w-md text-lg leading-relaxed text-white/80">
-          Cuidado com o seu rosto e o seu sorriso, com técnica, escuta e resultados naturais. Atendimento em Lourdes, Belo Horizonte.
+          Cuidado com o seu rosto e a sua pele, com técnica, escuta e resultados naturais. Atendimento em Lourdes, Belo Horizonte.
         </p>
         <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
           <a
@@ -37,21 +37,23 @@ export const HeroSection: React.FC = () => (
             Conhecer os tratamentos
           </a>
         </div>
-        <p className="mt-10 text-sm text-white/50">Dentista, {CLINIC_INFO.cro}</p>
+        <p className="mt-10 text-sm text-white/50">Cirurgiã-dentista, {CLINIC_INFO.cro}</p>
       </div>
 
       <figure className="surgir-depois relative mx-auto w-full max-w-sm">
-        {/* Arco dourado deslocado: o mesmo traço fino da logo. */}
-        <div aria-hidden="true" className="absolute -inset-3 translate-x-4 translate-y-4 rounded-t-full border border-b-0 border-gold-bright/50 [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" />
-        <img
-          src="/me.png"
-          alt="Dra. Nicole Benevenuto sorrindo, de blazer preto"
-          width={747}
-          height={958}
-          className="relative aspect-[747/958] w-full rounded-t-full object-cover"
+        {/* Arco atrás do recorte da foto, com o traço fino dourado da logo; a cabeça sai do arco. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-[6%] bottom-0 top-[14%] rounded-t-full border border-b-0 border-gold-bright/50 bg-gradient-to-b from-plum-soft to-plum [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"
         />
-        {/* A base da foto se dissolve no ameixa, sem corte reto. */}
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-plum" />
+        <img
+          src="/dra-nicole.webp"
+          alt="Dra. Nicole Benevenuto, de vestido preto e brincos dourados"
+          width={853}
+          height={1280}
+          // A base da foto se dissolve no fundo, sem corte reto.
+          className="relative w-full [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+        />
       </figure>
     </div>
   </section>

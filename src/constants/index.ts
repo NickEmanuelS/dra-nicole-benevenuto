@@ -2,7 +2,7 @@ import type { ContactInfo, Testimonial, TreatmentGroup } from '../types';
 
 export const CLINIC_INFO = {
   name: 'Dra. Nicole Benevenuto',
-  specialty: 'Harmonização orofacial e odontologia estética',
+  specialty: 'Harmonização orofacial',
   cro: 'CRO-MG 69649',
 };
 
@@ -19,69 +19,71 @@ export const CONTACT_INFO: ContactInfo = {
       'https://www.google.com/maps/search/?api=1&query=' +
       encodeURIComponent('Rua dos Timbiras, 1936, Lourdes, Belo Horizonte - MG, 30140-061'),
   },
-  instagram: 'https://www.instagram.com/dra.nicolebenevenuto',
-  instagramHandle: '@dra.nicolebenevenuto',
+  instagram: 'https://www.instagram.com/dranicolebenevenuto_',
+  instagramHandle: '@dranicolebenevenuto_',
   facebook: 'https://facebook.com/nicole.benevenuto.37',
 };
 
 export const TREATMENT_GROUPS: TreatmentGroup[] = [
   {
-    id: 'rosto-e-pele',
-    title: 'Rosto e pele',
-    intro: 'Harmonização orofacial e tratamentos de pele, com resultado natural e respeito aos seus traços.',
+    id: 'rosto',
+    title: 'Rosto',
+    intro: 'Harmonização orofacial planejada para o seu rosto, com resultado natural e respeito aos seus traços.',
     treatments: [
       {
-        name: 'Toxina botulínica e preenchimento com ácido hialurônico',
-        summary: 'Linhas de expressão, volume e contorno',
+        name: 'Toxina botulínica (botox)',
+        summary: 'Linhas de expressão',
         description:
-          'A toxina botulínica suaviza rugas e linhas de expressão ao relaxar os músculos da face, deixando o rosto mais leve. O preenchimento com ácido hialurônico repõe volume, define contornos e corrige assimetrias.',
+          'Aplicada em pontos específicos, relaxa os músculos que formam as linhas de expressão da testa, entre as sobrancelhas e ao redor dos olhos. O efeito aparece em alguns dias e dura, em média, de 4 a 6 meses.',
       },
       {
-        name: 'Exovera Phyto Plus',
-        summary: 'Regeneração celular e renovação da pele',
+        name: 'Preenchimento com ácido hialurônico',
+        summary: 'Volume, contorno e lábios',
         description:
-          'Exossomos vegetais enriquecidos com PDRN, peptídeos e ativos bioativos. Estimulam a regeneração celular e melhoram a firmeza e a luminosidade da pele.',
+          'O ácido hialurônico é uma substância que o próprio corpo produz. Aplicado em pontos planejados, repõe o volume perdido, define contornos como lábios, queixo e mandíbula e suaviza sulcos. O organismo o absorve aos poucos, ao longo dos meses.',
       },
       {
-        name: 'Bèlla B',
-        summary: 'Rejuvenescimento e clareamento da pele',
+        name: 'Bioestimulador de colágeno',
+        summary: 'Firmeza e flacidez',
         description:
-          'Combina PDRN, peptídeos e clareadores de alta performance para deixar a pele mais uniforme, viçosa e clara.',
+          'Substâncias como o ácido poli-L-láctico e a hidroxiapatita de cálcio estimulam a própria pele a produzir colágeno novo. A melhora da firmeza e da flacidez é gradual e aparece nas semanas e meses seguintes.',
+      },
+      {
+        name: 'Ultrassom microfocado',
+        summary: 'Sustentação sem cortes',
+        description:
+          'Feixes de ultrassom concentrados aquecem as camadas profundas da pele e de sustentação do rosto, sem cortes nem agulhas. O calor estimula a produção de colágeno, e o efeito de sustentação aparece ao longo dos meses seguintes.',
       },
     ],
   },
   {
-    id: 'sorriso',
-    title: 'Sorriso',
-    intro: 'Odontologia estética para um sorriso saudável, claro e com forma harmoniosa.',
+    id: 'pele',
+    title: 'Pele',
+    intro: 'Tratamentos para a qualidade da pele: textura, manchas, poros e viço.',
     treatments: [
       {
-        name: 'Clareamento dental',
-        summary: 'No consultório ou com moldeira em casa',
+        name: 'Microagulhamento',
+        summary: 'Textura, poros e cicatrizes de acne',
         description:
-          'Remove manchas e deixa os dentes mais brancos sem desgastar a estrutura dental. Pode ser feito no consultório ou em casa, com moldeiras personalizadas e acompanhamento profissional.',
+          'Um aparelho com microagulhas abre pequenos canais na pele. Eles estimulam a produção de colágeno e ajudam a absorção dos ativos aplicados em seguida. Indicado para textura, poros dilatados, cicatrizes de acne e manchas.',
       },
       {
-        name: 'Facetas de resina',
-        summary: 'Forma, cor e alinhamento em poucas sessões',
+        name: 'Peeling',
+        summary: 'Renovação, manchas e viço',
         description:
-          'Aplicadas diretamente sobre o dente, corrigem pequenas fraturas, desalinhamentos leves e espaços entre os dentes, com resultado imediato e natural.',
+          'Aplicação de ácidos que renovam as camadas mais superficiais da pele. O tipo e a concentração são escolhidos para cada pele e cada objetivo: manchas, textura, oleosidade ou falta de viço.',
       },
       {
-        name: 'Limpeza',
-        summary: 'Prevenção e saúde da gengiva',
+        name: 'Leaf coreano',
+        summary: 'Mais absorção dos ativos na pele',
         description:
-          'Remove placa, tártaro e manchas, prevenindo cáries, mau hálito e inflamações na gengiva.',
+          'Plataforma profissional de origem coreana que combina plasma de fusão, eletroporação e microcorrentes. Juntas, as três tecnologias aumentam a penetração dos ativos aplicados na pele, como os de hidratação, clareamento e rejuvenescimento.',
       },
     ],
   },
 ];
 
 export const TESTIMONIALS: Testimonial[] = [
-  {
-    name: 'Jorge Fernando',
-    text: 'Profissional excepcional! Meu sorriso ficou incrível após o clareamento.',
-  },
   {
     name: 'Rosilene Silva',
     text: 'Atendimento humanizado e resultados surpreendentes. Super recomendo!',
